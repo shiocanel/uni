@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ui.controller.MainController" prefWidth="1320.0" prefHeight="820.0">
+    <top>
+        <VBox spacing="4.0" styleClass="header">
+            <padding><Insets top="18.0" right="22.0" bottom="16.0" left="22.0"/></padding>
+            <Label text="SOCIAL NETWORK" styleClass="app-title"/>
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+                <Label text="Manage users, friendships and invitations" styleClass="app-subtitle"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Switch profile" onAction="#handleSwitchProfile" styleClass="header-button"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <SplitPane dividerPositions="0.48">
+            <items>
+                <VBox spacing="10.0" styleClass="panel">
+                    <padding><Insets top="18.0" right="14.0" bottom="18.0" left="18.0"/></padding>
+                    <HBox alignment="CENTER_LEFT" spacing="8.0">
+                        <Label text="Users" styleClass="section-title"/>
+                        <Button text="Network report" onAction="#handleNetworkReport"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="Add" onAction="#handleAddUser" styleClass="primary-button"/>
+                        <Button fx:id="editUserButton" text="Edit" onAction="#handleEditUser" disable="true"/>
+                        <Button fx:id="deleteUserButton" text="Delete" onAction="#handleDeleteUser" disable="true" styleClass="danger-button"/>
+                    </HBox>
+                    <TableView fx:id="usersTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="userIdColumn" text="ID" prefWidth="58.0"/>
+                            <TableColumn fx:id="userFirstNameColumn" text="First name" prefWidth="105.0"/>
+                            <TableColumn fx:id="userLastNameColumn" text="Last name" prefWidth="110.0"/>
+                            <TableColumn fx:id="userEmailColumn" text="Email" prefWidth="150.0"/>
+                            <TableColumn fx:id="userBirthDateColumn" text="Birth date" prefWidth="100.0"/>
+                        </columns>
+                    </TableView>
+                    <HBox alignment="CENTER" spacing="12.0">
+                        <Button fx:id="previousUsersButton" text="Previous" onAction="#handlePreviousUsersPage"/>
+                        <Label fx:id="usersPageLabel" text="Page 0 of 0" styleClass="page-label"/>
+                        <Button fx:id="nextUsersButton" text="Next" onAction="#handleNextUsersPage"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="12.0" styleClass="panel">
+                    <padding><Insets top="18.0" right="18.0" bottom="18.0" left="14.0"/></padding>
+                    <Label fx:id="currentUserLabel" text="Logged in as: select a user" styleClass="section-title"/>
+                    <TabPane VBox.vgrow="ALWAYS" tabClosingPolicy="UNAVAILABLE">
+                        <tabs>
+                            <Tab text="Friends">
+                                <VBox spacing="10.0">
+                                    <padding><Insets top="12.0" right="8.0" bottom="8.0" left="8.0"/></padding>
+                                    <HBox alignment="CENTER_LEFT">
+                                        <Label fx:id="friendsCountLabel" text="0 friends" styleClass="muted-label"/>
+                                    </HBox>
+                                    <TableView fx:id="friendsTable" VBox.vgrow="ALWAYS">
+                                        <columns>
+                                            <TableColumn fx:id="friendIdColumn" text="ID" prefWidth="70.0"/>
+                                            <TableColumn fx:id="friendNameColumn" text="Name" prefWidth="175.0"/>
+                                            <TableColumn fx:id="friendEmailColumn" text="Email" prefWidth="190.0"/>
+                                        </columns>
+                                    </TableView>
+                                    <HBox alignment="CENTER" spacing="12.0">
+                                        <Button fx:id="removeFriendshipButton" text="Remove friendship"
+                                                onAction="#handleRemoveFriendship" disable="true" styleClass="danger-button"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Button fx:id="previousFriendsButton" text="Previous" onAction="#handlePreviousFriendsPage"/>
+                                        <Label fx:id="friendsPageLabel" text="Page 0 of 0" styleClass="page-label"/>
+                                        <Button fx:id="nextFriendsButton" text="Next" onAction="#handleNextFriendsPage"/>
+                                    </HBox>
+                                </VBox>
+                            </Tab>
+                            <Tab text="Friend requests">
+                                <VBox spacing="10.0">
+                                    <padding><Insets top="12.0" right="8.0" bottom="8.0" left="8.0"/></padding>
+                                    <Label text="Send an invitation" styleClass="subsection-title"/>
+                                    <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                        <ComboBox fx:id="recipientComboBox" promptText="Choose recipient" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                                        <Button fx:id="sendRequestButton" text="Send request" onAction="#handleSendRequest" styleClass="primary-button" disable="true"/>
+                                    </HBox>
+                                    <HBox alignment="CENTER_LEFT">
+                                        <Label fx:id="requestsCountLabel" text="0 incoming requests" styleClass="muted-label"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Label text="The selected profile owns this inbox" styleClass="hint-label"/>
+                                    </HBox>
+                                    <TableView fx:id="requestsTable" VBox.vgrow="ALWAYS">
+                                        <columns>
+                                            <TableColumn fx:id="requestIdColumn" text="ID" prefWidth="54.0"/>
+                                            <TableColumn fx:id="requestSenderColumn" text="From" prefWidth="150.0"/>
+                                            <TableColumn fx:id="requestDateColumn" text="Date" prefWidth="130.0"/>
+                                            <TableColumn fx:id="requestStatusColumn" text="Status" prefWidth="100.0"/>
+                                        </columns>
+                                    </TableView>
+                                    <HBox alignment="CENTER_RIGHT" spacing="8.0">
+                                        <Button fx:id="approveRequestButton" text="Accept" onAction="#handleApproveRequest" disable="true" styleClass="primary-button"/>
+                                        <Button fx:id="rejectRequestButton" text="Reject" onAction="#handleRejectRequest" disable="true" styleClass="danger-button"/>
+                                    </HBox>
+                                </VBox>
+                            </Tab>
+                        </tabs>
+                    </TabPane>
+                </VBox>
+            </items>
+        </SplitPane>
+    </center>
+</BorderPane>

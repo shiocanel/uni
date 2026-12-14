@@ -1,0 +1,8 @@
+.gradle/
+build/
+out/
+*.class
+.idea/workspace.xml
+.idea/tasks.xml
+src/main/resources/config.properties
+data/*.txt

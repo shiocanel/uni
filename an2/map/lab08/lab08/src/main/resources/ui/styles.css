@@ -1,0 +1,116 @@
+.root {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #f4f6fa;
+}
+.header {
+    -fx-background-color: linear-gradient(to right, #172554, #1d4ed8);
+}
+.app-title {
+    -fx-font-size: 23px;
+    -fx-font-weight: 800;
+    -fx-text-fill: white;
+}
+.app-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #dbeafe;
+}
+.panel {
+    -fx-background-color: #f8fafc;
+}
+.section-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #172554;
+}
+.subsection-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #1e293b;
+}
+.dialog-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #172554;
+}
+.muted-label, .hint-label {
+    -fx-text-fill: #64748b;
+}
+.hint-label {
+    -fx-font-size: 11px;
+}
+.page-label {
+    -fx-font-weight: 700;
+    -fx-text-fill: #334155;
+}
+.button {
+    -fx-background-radius: 7px;
+    -fx-padding: 7px 13px;
+    -fx-cursor: hand;
+}
+.primary-button {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+    -fx-font-weight: 700;
+}
+.primary-button:hover {
+    -fx-background-color: #1d4ed8;
+}
+.danger-button {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #991b1b;
+}
+.danger-button:hover {
+    -fx-background-color: #fecaca;
+}
+.table-view {
+    -fx-background-radius: 8px;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 8px;
+}
+.table-view .column-header-background {
+    -fx-background-color: #eaf0f8;
+}
+.table-view .column-header .label {
+    -fx-font-weight: 700;
+    -fx-text-fill: #334155;
+}
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: #f8fafc;
+}
+
+.login-panel {
+    -fx-background-color: #f8fafc;
+}
+.login-title {
+    -fx-font-size: 23px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #172554;
+}
+.footer-note {
+    -fx-font-size: 11px;
+    -fx-text-fill: #94a3b8;
+}
+.header-button {
+    -fx-background-color: rgba(255,255,255,0.16);
+    -fx-border-color: rgba(255,255,255,0.45);
+    -fx-border-radius: 7px;
+    -fx-text-fill: white;
+    -fx-font-weight: 700;
+}
+.header-button:hover {
+    -fx-background-color: rgba(255,255,255,0.26);
+}
+.list-view {
+    -fx-background-radius: 8px;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 8px;
+}
+.list-cell {
+    -fx-padding: 14px 16px;
+    -fx-font-size: 14px;
+}
+.list-cell:filled:selected {
+    -fx-background-color: #dbeafe;
+    -fx-text-fill: #172554;
+}

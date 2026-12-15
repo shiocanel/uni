@@ -1,3 +1,9 @@
+from d:/clisp-2-30:
+lisp.exe -M lispinit.mem -B D:\clisp-2.30
+
+then:
+(load your/path/file.lsp)
+
 
               1 a,                         daca b = 0
 cmmdc(a, b) = 

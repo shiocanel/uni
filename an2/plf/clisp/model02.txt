@@ -1,13 +1,13 @@
 
 
-                                    1. vida,                                     daca l = vida
+                                    1. nil,                                      daca l = vida
 rest_subarbore(l1...ln, nv, nm) =   2. l1...ln,                                  daca nv > 0 si nv = 1 + nm
                                     3. rest_subarbore(l3...ln, nv + 1, nm + l2), altfel
 
 
 
 
-                                 1. vida (NIL),                                                daca l = vida
+                                 1. nil,                                                       daca l = vida
                                  2. ad,                                                        daca l1 = x
 cauta_adancime(l1...ln, x, ad)=  3. cauta_adancime(l3...ln, x, ad),                            daca l2 = 0
                                  4. cauta_adancime(l3...ln, x, ad + 1) SAU
